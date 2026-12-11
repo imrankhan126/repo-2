@@ -1,0 +1,25 @@
+#ifndef STRING_H
+#define STRING_H
+
+#include <iostream>
+
+class String {
+private:
+    char* buffer;
+    int length;
+
+public:
+    // Required for: str1{"Object"} and str2{"Oriented"}
+    String(const char* str = "");
+
+    // Required for: str3{str1} (Deep Copy)
+    String(const String& other);
+
+    // Required to free dynamically allocated memory
+    ~String();
+
+    // Required for: cout << str1
+    friend std::ostream& operator<<(std::ostream& os, const String& rhs);
+};
+
+#endif

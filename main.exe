@@ -1,0 +1,49 @@
+#ifndef NAME_H
+#define NAME_H
+
+#include <iostream>
+#include <cstring>
+
+class Name {
+private:
+    char* firstName;
+    char middleInitial;
+    char* lastName;
+
+public:
+    // Parameterized Constructor
+    Name(const char* fName, char mInitial, const char* lName) {
+        firstName = new char[std::strlen(fName) + 1];
+        std::strcpy(firstName, fName);
+
+        middleInitial = mInitial;
+
+        lastName = new char[std::strlen(lName) + 1];
+        std::strcpy(lastName, lName);
+    }
+
+    // Copy Constructor (Required because print(Name _name) passes by value)
+    Name(const Name& other) {
+        firstName = new char[std::strlen(other.firstName) + 1];
+        std::strcpy(firstName, other.firstName);
+
+        middleInitial = other.middleInitial;
+
+        lastName = new char[std::strlen(other.lastName) + 1];
+        std::strcpy(lastName, other.lastName);
+    }
+
+    // Destructor (Required to prevent memory leaks and double-free crashes)
+    ~Name() {
+        delete[] firstName;
+        delete[] lastName;
+    }
+
+    // Overloaded Stream Insertion Operator (Required for cout << name1)
+    friend std::ostream& operator<<(std::ostream& os, const Name& _name) {
+        os << _name.firstName << " " << _name.middleInitial << ". " << _name.lastName;
+        return os;
+    }
+};
+
+#endif // NAME_H
